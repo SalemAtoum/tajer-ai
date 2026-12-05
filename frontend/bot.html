@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlPage">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Tajer AI - بوت الرد التلقائي الذكي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ستايل مخصص لزر اللغة بالهيدر ليتناسب مع بقية عناصر الـ navbar */
+        .bot-page-scope .lang-btn-bot {
+            background: transparent;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 6px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+            margin-left: 15px;
+        }
+        .bot-page-scope .lang-btn-bot:hover {
+            background-color: #d97706;
+            border-color: #d97706;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bot-page-scope">
+
+    <header class="global-navbar">
+    <div class="nav-brand">Tajer <span>AI</span></div>
+    <div style="display: flex; align-items: center;">
+        <button class="lang-btn-bot" id="langToggleBtn">English</button>
+    </div>
+</header>
+
+    <main class="bot-container">
+        
+        <section class="hero-banner">
+            <div class="banner-text">
+                <h2 id="txtHeroTitle">مساعد الرد الآلي الذكي <span>Auto-Reply Bot</span></h2>
+                <p id="txtHeroDesc">قم ببرمجة الأسئلة الشائعة لزبائنك وتفعيل الرد التلقائي الفوري لصفحات محلك على منصات السوشيال ميديا لتوفر وقتك وتضمن عدم ضياع أي طلب.</p>
+            </div>
+            
+            <div class="toggle-area">
+                <span id="botStatusText" class="status-text">البوت يعمل الآن</span>
+                <label class="switch">
+                    <input type="checkbox" id="botToggleCheckbox" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </section>
+
+        <div class="bot-grid" id="mainBotContent">
+            
+            <div class="input-card">
+                <div class="card-title-flat">
+                    <i class="fa-solid fa-plus-circle"></i>
+                    <span id="txtInputCardTitle">إضافة استجابة برمجية جديدة</span>
+                </div>
+
+                <form id="addFaqForm">
+                    <div class="form-group">
+                        <label id="lblNewQuestion">السؤال المتوقع من الزبون (الكلمة المفتاحية)</label>
+                        <input type="text" id="newQuestion" class="input-field" placeholder="مثال: بكم السعر؟ وين موقعكم؟" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label id="lblNewAnswer">الرد الآلي المقترح بواسطة الذكاء الاصطناعي</label>
+                        <textarea id="newAnswer" class="textarea-field" placeholder="أدخل نص الإجابة الواضحة التي ستصل للزبون فوراً..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="add-btn" id="btnSubmitFaq">
+                        <span id="txtBtnAdd">إضافة الرد للمنظومة</span>
+                        <i class="fa-solid fa-circle-plus"></i>
+                    </button>
+                </form>
+            </div>
+
+            <div class="result-card">
+                <div class="card-title-flat">
+                    <i class="fa-solid fa-comments"></i>
+                    <span id="txtResultCardTitle">قائمة الأسئلة الشائعة النشطة حالياً</span>
+                </div>
+
+                <div class="faq-list" id="faqContainer">
+                    </div>
+
+            </div>
+
+        </div>
+
+        <div class="global-return-bar">
+            <div>
+                <h4 style="font-weight: 700; font-size: 1rem; color: #0f172a;" id="txtNextBarTitle">هل انتهيت من تهيئة ردود البوت؟</h4>
+                <p style="font-size: 0.85rem; color: #64748b;" id="txtNextBarDesc">يمكنك العودة للمحطة الرئيسية الموحدة لاستكشاف باقي أدوات المساعد الذكي.</p>
+            </div>
+            <a href="main.html" class="global-return-btn">
+                <span id="txtNextBtn">العودة إلى الصفحة الرئيسية</span>
+                <i class="fa-solid fa-house" id="iconNextBtn"></i>
+            </a>
+        </div>
+    </main>
+
+    <script src="js/bot.js"></script>
+</body>
+</html>

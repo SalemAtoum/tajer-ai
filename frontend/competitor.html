@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlPage">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Tajer AI - تحليل المنافسين الذكي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ستايل مخصص لزر اللغة بالهيدر ليتناسب مع بقية عناصر الـ navbar */
+        .competitor-page-scope .lang-btn-competitor {
+            background: transparent;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 6px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+            margin-left: 15px;
+        }
+        .competitor-page-scope .lang-btn-competitor:hover {
+            background-color: #d97706;
+            border-color: #d97706;
+            color: white;
+        }
+    </style>
+</head>
+<body class="competitor-page-scope">
+
+    <header class="global-navbar">
+        <div class="nav-brand">Tajer <span>AI</span></div>
+        <div style="display: flex; align-items: center;">
+            <button class="lang-btn-competitor" id="langToggleBtn">English</button>
+        </div>
+    </header>
+
+    <main class="competitor-container">
+        
+        <section class="hero-banner">
+            <h2 id="txtHeroTitle">تحليل المنافسين القائم على الموقع <span>Competitor Analysis</span></h2>
+            <p id="txtHeroDesc">اكتشف نقاط قوة وضعف المنافسين المحيطين بمنشأتك التجارية in نفس المنطقة الجغرافية. أدخل بياناتك لتقوم خوارزميات الـ AI بمسح السوق وتقديم التوصيات فوراً.</p>
+        </section>
+
+        <div class="competitor-grid">
+            
+            <div class="input-card">
+                <div class="card-title-flat">
+                    <i class="fa-solid fa-magnifying-glass-location"></i>
+                    <span id="txtInputCardTitle">نطاق دراسة السوق والمنطقة</span>
+                </div>
+
+                <form id="competitorForm">
+                    <div class="inputs-layout">
+                        
+                        <div class="form-group">
+                            <label id="lblShopType">نوع المحل / النشاط التجاري</label>
+                            <select id="compShopType" class="select-field" required>
+                                <option value="كافيه ومقهى" id="optShop1">كافيه / مقهى</option>
+                                <option value="مطعم وجبات سريعة" id="optShop2">مطعم</option>
+                                <option value="صالون حلاقة وتجميل" id="optShop3">صالون تجميل</option>
+                                <option value="سوبرماركت ومتجر تجاري" id="optShop4">سوبرماركت / متجر</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label id="lblLocation">المنطقة الجغرافية / الحي</label>
+                            <select id="compLocation" class="select-field" required>
+                                <option value="شارع الجامعة الأردنية، عمان" id="optLoc1">شارع الجامعة الأردنية، عمان</option>
+                                <option value="العبدلي وبوليفارد عمان" id="optLoc2">العبدلي والبلد، عمان</option>
+                                <option value="شارع الجاردنز، عمان" id="optLoc3">شارع الجاردنز، عمان</option>
+                                <option value="وسط مدينة إربد" id="optLoc4">وسط مدينة إربد</option>
+                                <option value="المنطقة التجارية، الزرقاء" id="optLoc5">المنطقة التجارية، الزرقاء</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label id="lblProductName">اسم المنتج المستهدف للمقارنة والتحليل</label>
+                            <input type="text" id="compProductName" class="input-field" placeholder="مثال: وافل نوتيلا، قهوة أمريكانو، شاورما فرنسي" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="analyze-btn" id="btnAnalyze">
+                        <span id="txtBtnAnalyze">حلل المنافسين المحيطين</span>
+                        <i class="fa-solid fa-radar" id="iconAnalyzeBtn"></i>
+                    </button>
+                </form>
+            </div>
+
+            <div class="result-card">
+                <div class="card-title-flat">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span id="txtResultCardTitle">تقرير رادار السوق الذكي</span>
+                </div>
+
+                <div id="compEmptyState" class="ai-hint" style="border-right-color: #cbd5e1; text-align: center; padding: 40px 20px;">
+                    <i class="fa-solid fa-user-secret" style="font-size: 2.5rem; color: #cbd5e1; margin-bottom: 15px; display: block; margin-right: auto; margin-left: auto;"></i>
+                    <p id="txtEmptyState">حدد نوع المحل والحي المستهدف، لتستخرج الخوارزميات فجوات السوق التي يمكنك استغلالها لتميز مشروعك.</p>
+                </div>
+
+                <div id="compOutputSection" class="hidden" style="display: flex; flex-grow: 1; flex-direction: column; gap: 15px;">
+                    
+                    <div class="matrix-box matrix-success" id="matrixSuccessBox">
+                        <h4 style="color: #22c55e; font-weight: 700; margin-bottom: 5px; display: flex; align-items: center; gap: 6px;">
+                            <i class="fa-solid fa-star"></i><span id="lblMarketGapTitle">فجوة السوق المتاحة (فرصة ذهبية)</span>
+                        </h4>
+                        <p id="outMarketGap" style="font-size: 0.88rem; color: #334155; line-height: 1.5;"></p>
+                    </div>
+
+                    <div class="matrix-box matrix-warning" id="matrixWarningBox">
+                        <h4 style="color: #d97706; font-weight: 700; margin-bottom: 5px; display: flex; align-items: center; gap: 6px;">
+                            <i class="fa-solid fa-triangle-exclamation"></i><span id="lblPriceCompTitle">وضع المنافسة السعرية في المنطقة</span>
+                        </h4>
+                        <p id="outPriceComp" style="font-size: 0.88rem; color: #334155; line-height: 1.5;"></p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="global-return-bar">
+            <div>
+                <h4 style="font-weight: 700; font-size: 1rem; color: #0f172a;" id="txtNextBarTitle">هل انتهيت من دراسة منافسيك?</h4>
+                <p style="font-size: 0.85rem; color: #64748b;" id="txtNextBarDesc">يمكنك العودة للمحطة الرئيسية لاستكشاف باقي أدوات المساعد الذكي.</p>
+            </div>
+            <a href="main.html" class="global-return-btn">
+                <span id="txtNextBtn">العودة إلى الصفحة الرئيسية</span>
+                <i class="fa-solid fa-house" id="iconNextBtn"></i>
+            </a>
+        </div>
+    </main>
+
+    <script src="js/competitor.js"></script>
+</body>
+</html>

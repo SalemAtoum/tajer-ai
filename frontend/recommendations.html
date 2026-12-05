@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlPage">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Tajer AI - التوصيات الذكية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ستايل مخصص لزر اللغة بالهيدر ليتناسب مع بقية عناصر الـ navbar الموحدة */
+        .recommendations-page-scope .lang-btn-rec {
+            background: transparent;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 6px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+            margin-left: 15px;
+        }
+        .recommendations-page-scope .lang-btn-rec:hover {
+            background-color: #d97706;
+            border-color: #d97706;
+            color: white;
+        }
+        /* تعديل التوجيه البرمجي للشاشات الأجنبية LTR لتظل الأيقونات والبطاقات متناسقة */
+        #htmlPage[dir="ltr"] .recommendations-page-scope .rec-content,
+        #htmlPage[dir="ltr"] .recommendations-page-scope .rec-badge-type,
+        #htmlPage[dir="ltr"] .recommendations-page-scope .hero-banner h2,
+        #htmlPage[dir="ltr"] .recommendations-page-scope .hero-banner p,
+        #htmlPage[dir="ltr"] .recommendations-page-scope .next-step-bar div {
+            text-align: left;
+            justify-content: flex-start;
+        }
+        #htmlPage[dir="ltr"] .recommendations-page-scope .rec-title-text,
+        #htmlPage[dir="ltr"] .recommendations-page-scope .hero-banner {
+            flex-direction: row;
+        }
+        #htmlPage[dir="ltr"] .recommendations-page-scope .apply-btn {
+            margin-right: 0;
+            margin-left: auto;
+            flex-direction: row-reverse;
+        }
+        #htmlPage[dir="ltr"] .recommendations-page-scope .next-step-bar {
+            flex-direction: row-reverse;
+        }
+        #htmlPage[dir="ltr"] .recommendations-page-scope .next-btn {
+            flex-direction: row-reverse;
+        }
+        /* إبعاد زر اللغة في وضع الإنجليزية لمنع الالتصاق بنص الهيدر */
+        #htmlPage[dir="ltr"] .recommendations-page-scope .lang-btn-rec {
+            margin-left: 0 !important;
+            margin-right: 15px !important;
+        }
+        /* نقل خطوط التنبيه الجانبية للبطاقات إلى اليسار في وضع LTR */
+        #htmlPage[dir="ltr"] .recommendations-page-scope .rec-reason-box {
+            border-right: none !important;
+            border-left: 4px solid #0f172a !important;
+        }
+    </style>
+</head>
+<body class="recommendations-page-scope">
+
+    <header class="global-navbar">
+        <div class="nav-brand">Tajer <span>AI</span></div>
+        <div style="display: flex; align-items: center;">
+            <button class="lang-btn-rec" id="langToggleBtn">English</button>
+        </div>
+    </header>
+
+    <main class="recommendations-container">
+        
+        <section class="hero-banner">
+            <h2 id="txtHeroTitle">التوصيات والقرارات الذكية التلقائية <span>Smart Recommendations</span></h2>
+            <p id="txtHeroDesc">يقوم النظام بمسح مستمر لمبيعاتك وموقعك الجغرافي لتوليد بطاقات استشارية فورية لمساعدتك في زيادة كفاءة التشغيل ورفع مبيعاتك بلمحة بصر.</p>
+        </section>
+
+        <div class="rec-grid" id="recommendationsGrid">
+            
+            <div class="rec-card">
+                <div class="rec-content">
+                    <span class="rec-badge-type" id="badge1">استراتيجية التسعير</span>
+                    <h3 class="rec-title-text" id="recTitle1">
+                        <i class="fa-solid fa-tags"></i>
+                        التوصية: تفعيل خصم 15% على "سبانيش لاتيه" في فترة الظهر
+                    </h3>
+                    <div class="rec-reason-box" id="recReason1">
+                        <strong>السبب الإستراتيجي:</strong> أظهرت تحليلات لوحة التحكم أن هناك هبوطاً حاداً في المبيعات يومي الاثنين والأربعاء من الساعة 12:00 ظهراً وحتى 3:00 عصراً، وتقديم هذا العرض المخصص سينشط الحركة ويجذب موظفي الشركات المجاورة.
+                    </div>
+                </div>
+                <button class="apply-btn" onclick="applyRecommendation(this)">
+                    <span class="btn-apply-text">تطبيق التوصية</span>
+                    <i class="fa-solid fa-circle-check"></i>
+                </button>
+            </div>
+
+            <div class="rec-card">
+                <div class="rec-content">
+                    <span class="rec-badge-type" id="badge2">التسويق الرقمي</span>
+                    <h3 class="rec-title-text" id="recTitle2">
+                        <i class="fa-solid fa-bullhorn"></i>
+                        التوصية: إطلاق حملة إعلانية ممولة تستهدف "محيط الجامعة"
+                    </h3>
+                    <div class="rec-reason-box" id="recReason2">
+                        <strong>السبب الإستراتيجي:</strong> رادار مسح المنافسين أظهر فجوة تسويقية كبيرة في نطاق 2 كم من محلك، حيث يبحث الطلاب عن جلسات هادئة للدراسة، والـ AI يقترح توجيه منشورات صانع المحتوى لطلاب هذه الفئة لتضمن امتلاء المقاعد.
+                    </div>
+                </div>
+                <button class="apply-btn" onclick="applyRecommendation(this)">
+                    <span class="btn-apply-text">تطبيق التوصية</span>
+                    <i class="fa-solid fa-circle-check"></i>
+                </button>
+            </div>
+
+            <div class="rec-card">
+                <div class="rec-content">
+                    <span class="rec-badge-type" id="badge3">إدارة التشغيل</span>
+                    <h3 class="rec-title-text" id="recTitle3">
+                        <i class="fa-solid fa-clock"></i>
+                        التوصية: تجهيز مسبق للمواد الخام قبل الساعة 4:00 مساءً
+                    </h3>
+                    <div class="rec-reason-box" id="recReason3">
+                        <strong>السبب الإستراتيجي:</strong> خوارزمية تحديد أوقات الذروة رصدت إقبالاً كثيفاً جداً يرتفع بنسبة 200% ابتداءً من الرابعة عصراً، والتحضير المسبق يضمن لك سرعة إخراج الطلبات والحفاظ على تقييم رضا العملاء الإيجابي.
+                    </div>
+                </div>
+                <button class="apply-btn" onclick="applyRecommendation(this)">
+                    <span class="btn-apply-text">تطبيق التوصية</span>
+                    <i class="fa-solid fa-circle-check"></i>
+                </button>
+            </div>
+
+        </div>
+
+        <div class="global-return-bar">
+            <div>
+                <h4 style="font-weight: 700; font-size: 1rem; color: #0f172a;" id="txtNextBarTitle">هل اطلعت على كافة تقارير الـ AI؟</h4>
+                <p style="font-size: 0.85rem; color: #64748b;" id="txtNextBarDesc">يمكنك العودة للمحطة الرئيسية لاستعراض وتعديل باقي الخيارات.</p>
+            </div>
+            <a href="main.html" class="global-return-btn">
+                <span id="txtNextBtn">العودة إلى الصفحة الرئيسية</span>
+                <i class="fa-solid fa-house" id="iconNextBtn"></i>
+            </a>
+        </div>
+    </main>
+
+    <script>
+        let currentLang = 'ar';
+
+        // قاموس الترجمات الشامل لبطاقات التوصيات والقرارات الذكية التلقائية
+        const translations = {
+            ar: {
+                pageTitle: "Tajer AI - التوصيات الذكية",
+                langBtn: "English",
+                navUserText: "محرك التوصيات التلقائي",
+                txtHeroTitle: "التوصيات والقرارات الذكية التلقائية <span>Smart Recommendations</span>",
+                txtHeroDesc: "يقوم النظام بمسح مستمر لمبيعاتك وموقعك الجغرافي لتوليد بطاقات استشارية فورية لمساعدتك في زيادة كفاءة التشغيل ورفع مبيعاتك بلمحة بصر.",
+                badge1: "استراتيجية التسعير",
+                recTitle1: "التوصية: تفعيل خصم 15% على \"سبانيش لاتيه\" في فترة الظهر",
+                recReason1: "<strong>السبب الإستراتيجي:</strong> أظهرت تحليلات لوحة التحكم أن هناك هبوطاً حاداً في المبيعات يومي الاثنين والأربعاء من الساعة 12:00 ظهراً وحتى 3:00 عصراً، وتقديم هذا العرض المخصص سينشط الحركة ويجذب موظفي الشركات المجاورة.",
+                badge2: "التسويق الرقمي",
+                recTitle2: "التوصية: إطلاق حملة إعلانية ممولة تستهدف \"محيط الجامعة\"",
+                recReason2: "<strong>السبب الإستراتيجي:</strong> رادار مسح المنافسين أظهر فجوة تسويقية كبيرة في نطاق 2 كم من محلك، حيث يبحث الطلاب عن جلسات هادئة للدراسة، والـ AI يقترح توجيه منشورات صانع المحتوى لطلاب هذه الفئة لتضمن امتلاء المقاعد.",
+                badge3: "إدارة التشغيل",
+                recTitle3: "التوصية: تجهيز مسبق للمواد الخام قبل الساعة 4:00 مساءً",
+                recReason3: "<strong>السبب الإستراتيجي:</strong> خوارزمية تحديد أوقات الذروة رصدت إقبالاً كثيفاً جداً يرتفع بنسبة 200% ابتداءً من الرابعة عصراً، والتحضير المسبق يضمن لك سرعة إخراج الطلبات والحفاظ على تقييم رضا العملاء الإيجابي.",
+                txtNextBarTitle: "هل اطلعت على كافة تقارير الـ AI؟",
+                txtNextBarDesc: "يمكنك العودة للمحطة الرئيسية لاستعراض وتعديل باقي الخيارات.",
+                txtNextBtn: "العودة إلى الصفحة الرئيسية",
+                btnApplyText: "تطبيق التوصية",
+                appliedSuccessText: "تم التطبيق بنجاح ✅",
+                alertText: "تم إرسال الأوامر وتحديث استراتيجية تشغيل متجرك أوتوماتيكياً بناءً على توصية الـ AI!"
+            },
+            en: {
+                pageTitle: "Tajer AI - Smart Recommendations",
+                langBtn: "العربية",
+                navUserText: "Automated Recommendation Engine",
+                txtHeroTitle: "Automated Smart <span>Recommendations & Decisions</span>",
+                txtHeroDesc: "The system continuously scans your sales and geographical location to generate instant advisory cards to help you increase operational efficiency and boost your sales at a glance.",
+                badge1: "Pricing Strategy",
+                recTitle1: "Recommendation: Activate a 15% discount on 'Spanish Latte' during noon hours",
+                recReason1: "<strong>Strategic Reason:</strong> Dashboard analytics showed a sharp drop in sales on Mondays and Wednesdays from 12:00 PM to 3:00 PM. Providing this tailored offer will boost traffic and attract nearby corporate employees.",
+                badge2: "Digital Marketing",
+                recTitle2: "Recommendation: Launch a sponsored ad campaign targeting the 'University Perimeter'",
+                recReason2: "<strong>Strategic Reason:</strong> The competitor scanning radar revealed a major marketing gap within a 2 km radius of your shop where students seek quiet study sessions. AI suggests targeting content creator posts to this group to guarantee full seating.",
+                badge3: "Operations Management",
+                recTitle3: "Recommendation: Pre-prepare raw materials before 4:00 PM",
+                recReason3: "<strong>Strategic Reason:</strong> The peak hours algorithm detected heavy traffic surging by 200% starting from 4:00 PM. Pre-preparation ensures faster order delivery and maintains positive customer satisfaction ratings.",
+                txtNextBarTitle: "Have you reviewed all AI reports?",
+                txtNextBarDesc: "You can return to the main hub to explore and adjust the remaining options.",
+                txtNextBtn: "Back to Main Hub",
+                btnApplyText: "Apply Recommendation",
+                appliedSuccessText: "Applied Successfully ✅",
+                alertText: "Orders sent and your store's operational strategy updated automatically based on AI recommendation!"
+            }
+        };
+
+        function switchLanguage(lang) {
+            if(document.getElementById('pageTitle')) document.getElementById('pageTitle').innerText = translations[lang].pageTitle;
+            if(document.getElementById('langToggleBtn')) document.getElementById('langToggleBtn').innerText = translations[lang].langBtn;
+            
+            // حماية كود قلب اللغات بفحص الـ null لهيدر اللائحة الأصلي للمنصة
+            const navUser = document.getElementById('navUserText');
+            if (navUser) navUser.innerText = translations[lang].navUserText;
+
+            document.getElementById('txtHeroTitle').innerHTML = translations[lang].txtHeroTitle;
+            document.getElementById('txtHeroDesc').innerText = translations[lang].txtHeroDesc;
+            
+            // تحديث محتوى بطاقات التوصيات المترجمة
+            for(let i = 1; i <= 3; i++) {
+                document.getElementById(`badge${i}`).innerText = translations[lang][`badge${i}`];
+                let iconClass = i === 1 ? 'fa-tags' : i === 2 ? 'fa-bullhorn' : 'fa-clock';
+                document.getElementById(`recTitle${i}`).innerHTML = `<i class="fa-solid ${iconClass}"></i> ${translations[lang][`recTitle${i}`]}`;
+                document.getElementById(`recReason${i}`).innerHTML = translations[lang][`recReason${i}`];
+            }
+
+            // تحديث نصوص أزرار التطبيق النشطة والمطبقة
+            document.querySelectorAll('.apply-btn:not(.applied) .btn-apply-text').forEach(el => {
+                el.innerText = translations[lang].btnApplyText;
+            });
+            document.querySelectorAll('.apply-btn.applied .btn-apply-text').forEach(el => {
+                el.innerText = translations[lang].appliedSuccessText;
+            });
+
+            // تحديث شريط التوجيه السفلي الموحد
+            document.getElementById('txtNextBarTitle').innerText = translations[lang].txtNextBarTitle;
+            document.getElementById('txtNextBarDesc').innerText = translations[lang].txtNextBarDesc;
+            document.getElementById('txtNextBtn').innerText = translations[lang].txtNextBtn;
+
+            // التحكم بالاتجاهات والأيقونات التوجيهية تبعا للغة
+            const htmlPage = document.getElementById('htmlPage');
+            const returnBar = document.querySelector('.global-return-bar');
+            const iconNext = document.getElementById('iconNextBtn');
+
+            if (lang === 'en') {
+                htmlPage.setAttribute('dir', 'ltr');
+                htmlPage.setAttribute('lang', 'en');
+                if (returnBar) returnBar.style.direction = 'ltr';
+                if (iconNext) iconNext.className = "fa-solid fa-arrow-right";
+            } else {
+                htmlPage.setAttribute('dir', 'rtl');
+                htmlPage.setAttribute('lang', 'ar');
+                if (returnBar) returnBar.style.direction = 'rtl';
+                if (iconNext) iconNext.className = "fa-solid fa-house";
+            }
+        }
+
+        // تفعيل مفتاح مستمع حدث تبديل اللغة
+        document.getElementById('langToggleBtn').addEventListener('click', function() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            switchLanguage(currentLang);
+        });
+
+        // كود الجافاسكريبت التفاعلي لزر التطبيق الفوري المترجم
+        function applyRecommendation(button) {
+            const textSpan = button.querySelector('.btn-apply-text');
+            const icon = button.querySelector('i');
+            
+            button.classList.add('applied');
+            textSpan.innerText = translations[currentLang].appliedSuccessText;
+            icon.className = "fa-solid fa-circle-user";
+            
+            setTimeout(() => {
+                alert(translations[currentLang].alertText);
+            }, 100);
+        }
+
+        // تشغيل التهيئة الافتراضية
+        switchLanguage(currentLang);
+    </script>

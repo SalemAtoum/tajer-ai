@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlPage">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Tajer AI - فاحص سلامة المشروع</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ستايل جذري ومحمي بالكامل خاص بصفحة الفحص لمنع أي تداخل */
+        body.health-check-scope {
+            display: block !important;
+            background-color: #f1f5f9 !important;
+            min-height: 100vh !important;
+            color: #0f172a !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+
+        .health-check-scope .navbar {
+            background-color: #0f172a;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .health-check-scope .nav-brand {
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+        .health-check-scope .nav-brand span { color: #d97706; }
+
+        .health-check-scope .lang-btn-health {
+            background: transparent !important;
+            color: white !important;
+            border: 1px solid rgba(255, 255, 255, 0.3) !important;
+            padding: 6px 14px !important;
+            border-radius: 8px !important;
+            cursor: pointer !important;
+            font-weight: 600 !important;
+            font-family: 'Cairo', sans-serif !important;
+            font-size: 0.85rem !important;
+            transition: all 0.2s !important;
+            margin-left: 15px !important;
+            margin-right: 0 !important;
+            display: inline-block !important;
+        }
+        .health-check-scope .lang-btn-health:hover {
+            background-color: #d97706 !important;
+            border-color: #d97706 !important;
+        }
+
+        .health-check-scope .health-container {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .health-check-scope .hero-banner {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            padding: 45px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
+        }
+
+        .health-check-scope .hero-banner h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-align: right;
+        }
+        .health-check-scope .hero-banner h2 span { color: #d97706; }
+
+        .health-check-scope .hero-banner p {
+            color: #94a3b8;
+            font-size: 1rem;
+            max-width: 700px;
+            line-height: 1.6;
+            text-align: right;
+        }
+
+        .health-check-scope .health-main-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .health-check-scope .health-card {
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+            box-sizing: border-box;
+        }
+
+        .health-check-scope .card-title-flat {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: flex-start;
+            direction: rtl;
+        }
+        .health-check-scope .card-title-flat i { color: #d97706; }
+
+        .health-check-scope .questions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .health-check-scope .question-item {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            border-right: 4px solid #cbd5e1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            direction: rtl;
+            transition: all 0.2s ease;
+        }
+        .health-check-scope .question-item:hover {
+            background: #f1f5f9;
+            border-right-color: #d97706;
+        }
+
+        .health-check-scope .question-text {
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 0.95rem;
+            text-align: right;
+            line-height: 1.5;
+        }
+
+        .health-check-scope .rating-options {
+            display: flex;
+            gap: 8px;
+            direction: ltr;
+        }
+
+        .health-check-scope .rating-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: white;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .health-check-scope .rating-btn:hover {
+            background: #0f172a;
+            color: white;
+            border-color: #0f172a;
+        }
+        .health-check-scope .rating-btn.selected-gold {
+            background: #d97706 !important;
+            color: white !important;
+            border-color: #d97706 !important;
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.2);
+        }
+
+        .health-check-scope .calculate-btn {
+            width: 100%;
+            background-color: #0f172a;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            transition: background-color 0.2s ease;
+        }
+        .health-check-scope .calculate-btn:hover { background-color: #1e293b; }
+        .health-check-scope .calculate-btn i { color: #d97706; }
+
+        .health-check-scope .score-circle-area {
+            text-align: center;
+            padding: 30px 20px;
+            background: #f8fafc;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .health-check-scope .score-text-num {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 10px 0;
+        }
+
+        .health-check-scope .progress-bar-container {
+            width: 100%;
+            height: 14px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        .health-check-scope .progress-bar-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #ef4444, #d97706, #22c55e);
+            border-radius: 10px;
+            transition: width 1.2s ease-out;
+        }
+
+        .health-check-scope .ai-hint {
+            background-color: #f8fafc;
+            border-right: 4px solid #cbd5e1;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: right;
+        }
+
+        .health-check-scope .next-step-bar {
+            background-color: white;
+            padding: 20px 30px;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+            direction: rtl;
+        }
+        .health-check-scope .next-btn {
+            background-color: #0f172a;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        /* ستايل المحاذاة والاتجاه الموجه لـ LTR */
+        #htmlPage[dir="ltr"] .health-check-scope .question-item,
+        #htmlPage[dir="ltr"] .health-check-scope .hero-banner h2,
+        #htmlPage[dir="ltr"] .health-check-scope .hero-banner p,
+        #htmlPage[dir="ltr"] .health-check-scope .card-title-flat,
+        #htmlPage[dir="ltr"] .health-check-scope .ai-hint,
+        #htmlPage[dir="ltr"] .health-check-scope .next-step-bar div,
+        #htmlPage[dir="ltr"] .health-check-scope .question-text { text-align: left !important; }
+        
+        #htmlPage[dir="ltr"] .health-check-scope .card-title-flat, 
+        #htmlPage[dir="ltr"] .health-check-scope .question-item { flex-direction: row !important; }
+        
+        #htmlPage[dir="ltr"] .health-check-scope .lang-btn-health { 
+            margin-left: 0 !important; 
+            margin-right: 15px !important; 
+        }
+        #htmlPage[dir="ltr"] .health-check-scope .question-item { border-right: none !important; border-left: 4px solid #cbd5e1 !important; }
+        #htmlPage[dir="ltr"] .health-check-scope .calculate-btn, 
+        #htmlPage[dir="ltr"] .health-check-scope .next-btn,
+        #htmlPage[dir="ltr"] .health-check-scope .next-step-bar { flex-direction: row-reverse !important; }
+    </style>
+</head>
+<body class="health-page-scope health-check-scope">
+
+    <header class="global-navbar">
+        <div class="nav-brand">Tajer <span>AI</span></div>
+        <div style="display: flex; align-items: center;">
+            <button class="lang-btn-health" id="langToggleBtn">English</button>
+        </div>
+    </header>
+
+    <main class="health-container">
+        
+        <section class="hero-banner">
+            <h2 id="txtHeroTitle">فاحص جودة وسلامة المشروع التجاري <span>AI Health Check</span></h2>
+            <p id="txtHeroDesc">قم بتقييم ركائز مشروعك من 1 إلى 5 (حيث 1 ضعيف جداً و 5 ممتاز) ليقوم المساعد الذكي بحساب معدل الأمان العام وإعطائك خطة تحسين فورية.</p>
+        </section>
+
+        <div class="health-main-grid">
+            
+            <div class="health-card">
+                <div class="card-title-flat">
+                    <i class="fa-solid fa-clipboard-question"></i>
+                    <span id="txtInputCardTitle">محاور التقييم الخمسة</span>
+                </div>
+
+                <div class="questions-list">
+                    <div class="question-item">
+                        <span class="question-text" id="q1">1. هل تمتلك منصات سوشيال ميديا نشطة وتطلق حملات شهرياً؟</span>
+                        <div class="rating-options" data-question="1">
+                            <button class="rating-btn" onclick="setRating(this, 1)">1</button>
+                            <button class="rating-btn" onclick="setRating(this, 2)">2</button>
+                            <button class="rating-btn" onclick="setRating(this, 3)">3</button>
+                            <button class="rating-btn" onclick="setRating(this, 4)">4</button>
+                            <button class="rating-btn" onclick="setRating(this, 5)">5</button>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <span class="question-text" id="q2">2. هل تقوم بدراسة دورية لأسعار المنافسين المحيطين بك؟</span>
+                        <div class="rating-options" data-question="2">
+                            <button class="rating-btn" onclick="setRating(this, 1)">1</button>
+                            <button class="rating-btn" onclick="setRating(this, 2)">2</button>
+                            <button class="rating-btn" onclick="setRating(this, 3)">3</button>
+                            <button class="rating-btn" onclick="setRating(this, 4)">4</button>
+                            <button class="rating-btn" onclick="setRating(this, 5)">5</button>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <span class="question-text" id="q3">3. ما مدى سرعة تجهيز الطلبات وتفادي طوابير ذروة المساء؟</span>
+                        <div class="rating-options" data-question="3">
+                            <button class="rating-btn" onclick="setRating(this, 1)">1</button>
+                            <button class="rating-btn" onclick="setRating(this, 2)">2</button>
+                            <button class="rating-btn" onclick="setRating(this, 3)">3</button>
+                            <button class="rating-btn" onclick="setRating(this, 4)">4</button>
+                            <button class="rating-btn" onclick="setRating(this, 5)">5</button>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <span class="question-text" id="q4">4. هل تقوم بحساب تكاليف الإنتاج بدقة لتفادي حرق الأسعار؟</span>
+                        <div class="rating-options" data-question="4">
+                            <button class="rating-btn" onclick="setRating(this, 1)">1</button>
+                            <button class="rating-btn" onclick="setRating(this, 2)">2</button>
+                            <button class="rating-btn" onclick="setRating(this, 3)">3</button>
+                            <button class="rating-btn" onclick="setRating(this, 4)">4</button>
+                            <button class="rating-btn" onclick="setRating(this, 5)">5</button>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <span class="question-text" id="q5">5. ما مدى رضا الزبائن الحاليين وتكرار زياراتهم لك؟</span>
+                        <div class="rating-options" data-question="5">
+                            <button class="rating-btn" onclick="setRating(this, 1)">1</button>
+                            <button class="rating-btn" onclick="setRating(this, 2)">2</button>
+                            <button class="rating-btn" onclick="setRating(this, 3)">3</button>
+                            <button class="rating-btn" onclick="setRating(this, 4)">4</button>
+                            <button class="rating-btn" onclick="setRating(this, 5)">5</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="calculate-btn" id="btnAnalyzeHealth" onclick="runHealthCheck()">
+                    <span id="txtBtnCalc">تشغيل رادار الفحص الذكي</span>
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </button>
+            </div>
+
+            <div class="health-card">
+                <div class="card-title-flat">
+                    <i class="fa-solid fa-square-poll-vertical"></i>
+                    <span id="txtResultCardTitle">تقرير كفاءة منشأتك التجارية</span>
+                </div>
+
+                <div id="healthEmptyState" class="ai-hint" style="border-right-color: #cbd5e1; text-align: center; padding: 60px 20px;">
+                    <i class="fa-solid fa-stethoscope" style="font-size: 2.5rem; color: #cbd5e1; margin-bottom: 15px; display: block; margin-right: auto; margin-left: auto;"></i>
+                    <p style="color: #64748b;" id="txtEmptyState">قيّم المحاور الخمسة على اليمين then اضغط تشغيل الفحص، ليقوم الـ AI برسم شارت النتيجة وبناء خطتك الاستشارية.</p>
+                </div>
+
+                <div id="healthOutputSection" class="hidden" style="display: flex; flex-direction: column; gap: 15px;">
+                    <div class="score-circle-area">
+                        <span style="font-size: 0.85rem; color: #64748b; font-weight: 600; display: block;" id="lblScoreTitle">معدل السلامة والأمان العام للمشروع</span>
+                        <div class="score-text-num"><span id="scoreNumber">0</span>%</div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" id="barFill"></div>
+                        </div>
+                    </div>
+
+                    <div class="ai-hint" id="healthBoxColor" style="border-right-color: #22c55e; padding: 15px;">
+                        <h4 style="font-weight: 700; margin-bottom: 8px; color: #0f172a; font-size: 0.95rem;">
+                            <i class="fa-solid fa-user-doctor" style="color: #d97706; margin-left: 6px; margin-right: 6px;"></i><span id="lblAnalysisTitle">التشخيص واستراتيجية التطوير</span>
+                        </h4>
+                        <p id="healthExplanation" style="font-size: 0.85rem; color: #475569; line-height: 1.6;"></p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="global-return-bar">
+            <div>
+                <h4 style="font-weight: 700; font-size: 1rem; color: #0f172a;" id="txtNextBarTitle">هل انتهيت من فحص جودة منشأتك؟</h4>
+                <p style="font-size: 0.85rem; color: #64748b;" id="txtNextBarDesc">يمكنك العودة للمحطة الرئيسية لاستكشاف باقي أدوات تاجر AI.</p>
+            </div>
+            <a href="main.html" class="global-return-btn">
+                <span id="txtNextBtn">العودة إلى الصفحة الرئيسية</span>
+                <i class="fa-solid fa-house" id="iconNextBtn"></i>
+            </a>
+        </div>
+    </main>
+
+    <script src="js/health-check.js"></script>
+</body>
+</html>

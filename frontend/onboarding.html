@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlPage">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tajer AI - لوحة الإعداد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="onboarding-page-scope">
+
+    <header class="global-navbar">
+        <div class="nav-brand">Tajer <span>AI</span></div>
+        <button class="global-lang-btn" id="langToggle">English</button>
+    </header>
+
+    <main class="main-container">
+        
+        <section class="global-hero-banner">
+            <h2 id="txtWelcome" data-ar="مرحباً بك في مرحلة التأسيس الرقمي" data-en="Welcome to Digital Setup Stage">مرحباً بك في مرحلة التأسيس الرقمي</h2>
+            <p id="txtDesc" data-ar="لنقم بتهيئة نظامك الذكي خطوة بخطوة لبناء لوحة البيانات الخاصة بمبيعاتك." data-en="Let's build your smart system step-by-step to generate your custom sales dashboard.">لنقم بتهيئة نظامك الذكي خطوة بخطوة لبناء لوحة البيانات الخاصة بمبيعاتك.</p>
+        </section>
+
+        <div class="global-main-grid">
+            
+            <div class="global-ui-card">
+                <div class="global-card-title">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span id="titleConfiguration" data-ar="تخصيص إعدادات المتجر" data-en="Customize Store Configurations">تخصيص إعدادات المتجر</span>
+                </div>
+
+                <form id="onboardingForm">
+                    <div class="inputs-layout">
+                        
+                        <div class="form-group full-width">
+                            <label id="lblStoreName" data-ar="اسم المحل أو المنشأة التجارية" data-en="Store or Business Name">اسم المحل أو المنشأة التجارية</label>
+                            <input type="text" id="storeName" class="input-field" placeholder="مثال: مطعم الشرق، كافيه السعادة" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label id="lblStoreType" data-ar="نوع النشاط التجاري" data-en="Business Type">نوع النشاط التجاري</label>
+                            <select id="storeType" class="input-field" required>
+                                <option value="" disabled selected id="optSelect" data-ar="اختر النوع..." data-en="Select Type...">اختر النوع...</option>
+                                <option value="cafe" id="optCafe" data-ar="كافيه / مقهى" data-en="Cafe / Coffee Shop">كافيه / مقهى</option>
+                                <option value="restaurant" id="optRestaurant" data-ar="مطعم" data-en="Restaurant">مطعم</option>
+                                <option value="salon" id="optSalon" data-ar="صالون تجميل" data-en="Beauty Salon">صالون تجميل</option>
+                                <option value="store" id="optStore" data-ar="سوبرماركت / متجر" data-en="Supermarket / Store">سوبرماركت / متجر</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label id="lblSystemLang" data-ar="لغة التقارير والواجهة الافتراضية" data-en="Default Interface Language">لغة التقارير والواجهة الافتراضية</label>
+                            <select id="systemLang" class="input-field" required>
+                                <option value="ar" id="optAr" data-ar="العربية (RTL)" data-en="Arabic (RTL)">العربية (RTL)</option>
+                                <option value="en" id="optEn" data-ar="English (LTR)" data-en="English (LTR)">English (LTR)</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <!-- الشريط السفلي الموحد للعودة إلى صفحة الماين -->
+<div class="global-return-bar">
+    <div style="text-align: right;" id="returnBarText">
+        <h4 style="font-weight: 700; font-size: 1rem; color: #0f172a;" data-ar="هل تريد حفظ التعديلات والعودة؟" data-en="Do you want to save changes and return?">هل تريد حفظ التعديلات والعودة؟</h4>
+        <p style="font-size: 0.85rem; color: #64748b;" data-ar="يمكنك دائماً تعديل إعدادات متجرك لاحقاً من لوحة التحكم." data-en="You can always adjust your store configurations later from the dashboard.">يمكنك دائماً تعديل إعدادات متجرك لاحقاً من لوحة التحكم.</p>
+    </div>
+    <a href="main.html" class="global-return-btn">
+        <span id="btnText" data-ar="العودة إلى الصفحة الرئيسية" data-en="Back to Main Hub">العودة إلى الصفحة الرئيسية</span>
+        <i class="fa-solid fa-house"></i>
+    </a>
+</div>
+</form>
+            </div>
+
+            <div class="global-ui-card" style="display: flex; flex-direction: column; gap: 20px; height: fit-content;">
+                <div class="global-card-title" style="margin-bottom: 10px;">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span id="titleHints" data-ar="دليل المساعد الذكي" data-en="Smart Assistant Guide">دليل المساعد الذكي</span>
+                </div>
+
+                <div class="global-matrix-box global-matrix-info">
+                    <h4 id="hint1Title" data-ar="لماذا نوع النشاط؟" data-en="Why Business Type?" style="font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; color: #0f172a;">لماذا نوع النشاط؟</h4>
+                    <p id="hint1Desc" data-ar="يقوم الـ AI بضبط خوارزميات التسعير وتحليل المنافسين بناءً على القطاع الذي تختار لتكون النصائح دقيقة." data-en="AI tunes pricing algorithms and competitor analysis based on the selected sector to ensure precision." style="font-size: 0.85rem; color: #64748b; line-height: 1.5;">يقوم الـ AI بضبط خوارزميات التسعير وتحليل المنافسين بناءً على القطاع الذي تختار لتكون النصائح دقيقة.</p>
+                </div>
+
+                <div class="global-matrix-box global-matrix-info">
+                    <h4 id="hint2Title" data-ar="التقارير الذكية" data-en="Smart Reports?" style="font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; color: #0f172a;">التقارير الذكية</h4>
+                    <p id="hint2Desc" data-ar="سيتم تصدير ملفات تحليل المبيعات الأسبوعية باللغة التي تحددها في قائمة الخيارات تلقائياً." data-en="Weekly sales analysis documents will be automatically exported in the language you specify." style="font-size: 0.85rem; color: #64748b; line-height: 1.5;">سيتم تصدير ملفات تحليل المبيعات الأسبوعية باللغة التي تحددها في قائمة الخيارات تلقائياً.</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="js/onboarding.js"></script>
+</body>
+</html>

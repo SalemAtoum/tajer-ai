@@ -1,0 +1,23 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+.vscode/
+.idea/
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Logs and caches
+*.log
+.cache/
+node_modules/
+__pycache__/
+*.py[cod]
+
+# Local business data / exports
+local-data/
+exports/

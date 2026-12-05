@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlPage">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Tajer AI - صانع المحتوى التسويقي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ستايل مخصص لزر اللغة بالهيدر ليتناسب مع بقية عناصر الـ navbar */
+        .marketing-page-scope .lang-btn-marketing {
+            background: transparent;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 6px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+            margin-left: 15px !important;
+            margin-right: 15px !important;
+        }
+        .marketing-page-scope .lang-btn-marketing:hover {
+            background-color: #d97706;
+            border-color: #d97706;
+        }
+        /* تعديل التوجيه البرمجي للشاشات الأجنبية LTR لتظل الأيقونات متناسقة */
+        #htmlPage[dir="ltr"] .marketing-page-scope .form-group,
+        #htmlPage[dir="ltr"] .marketing-page-scope .card-title,
+        #htmlPage[dir="ltr"] .marketing-page-scope .result-block,
+        #htmlPage[dir="ltr"] .marketing-page-scope .empty-state {
+            text-align: left;
+            justify-content: flex-start;
+        }
+        #htmlPage[dir="ltr"] .marketing-page-scope .card-title,
+        #htmlPage[dir="ltr"] .marketing-page-scope .result-block h4 {
+            flex-direction: row;
+        }
+        #htmlPage[dir="ltr"] .marketing-page-scope .input-field, 
+        #htmlPage[dir="ltr"] .marketing-page-scope .select-field {
+            text-align: left;
+        }
+        #htmlPage[dir="ltr"] .marketing-page-scope .copy-btn {
+            left: auto;
+            right: 16px;
+        }
+        #htmlPage[dir="ltr"] .marketing-page-scope .result-text {
+            padding-left: 0;
+            padding-right: 50px;
+        }
+    </style>
+</head>
+<body class="marketing-page-scope">
+
+    <!-- الهيدر الموحد للويبسايت الطبيعي -->
+   <header class="global-navbar">
+    <div class="nav-brand">Tajer <span>AI</span></div>
+    <button class="global-lang-btn" id="langToggleBtn">English</button>
+</header>
+
+    <main class="marketing-container">
+        <div class="marketing-grid">
+            
+            <!-- القسم الأيمن: فورم خيارات الحملة التسويقية -->
+            <div class="input-card">
+                <div class="card-title">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span id="txtInputCardTitle">تحديد خيارات الحملة الإعلانية</span>
+                </div>
+
+                <form id="marketingForm">
+                    <!-- 1. نوع المحل -->
+                    <div class="form-group">
+                        <label id="lblShopType">نوع المحل / النشاط التجاري</label>
+                        <select id="shopType" class="select-field" required>
+                            <option value="كافيه ومقهى شبابي" id="optShop1">كافيه / مقهى</option>
+                            <option value="مطعم مأكولات شرقية" id="optShop2">مطعم</option>
+                            <option value="صالون حلاقة وتجميل" id="optShop3">صالون تجميل / حلاقة</option>
+                            <option value="متجر ألبسة وإكسسوارات" id="optShop4">متجر ألبسة</option>
+                        </select>
+                    </div>
+
+                    <!-- 2. اسم المنتج أو العرض -->
+                    <div class="form-group">
+                        <label id="lblProductName">اسم المنتج أو العرض الترويجي</label>
+                        <input type="text" id="productName" class="input-field" placeholder="مثال: عرض نهاية الأسبوع على الاسبريسو، أو كولكشن الصيف" required>
+                    </div>
+
+                    <!-- 3. نوع البوست -->
+                    <div class="form-group">
+                        <label id="lblPostType">نوع البوست المطلوب</label>
+                        <select id="postType" class="select-field" required>
+                            <option value="إعلان ترويجي لمنتج" id="optPost1">إعلان ترويجي لمنتج</option>
+                            <option value="مسابقة وتفاعل مع المتابعين" id="optPost2">مسابقة وتفاعل</option>
+                            <option value="افتتاح فرع أو إعلان رسمي" id="optPost3">إعلان رسمي / افتتاح</option>
+                        </select>
+                    </div>
+
+                    <!-- 4. نبرة الصوت / التون -->
+                    <div class="form-group">
+                        <label id="lblPostTone">نبرة وأسلوب الكتابة (Tone)</label>
+                        <select id="postTone" class="select-field" required>
+                            <option value="شبابي وقريب من القلب" id="optTone1">شبابي</option>
+                            <option value="رسمي واحترافي" id="optTone2">رسمي</option>
+                            <option value="مرح وفيه فكاهة" id="optTone3">مرح</option>
+                        </select>
+                    </div>
+
+                    <!-- زر توليد المحتوى -->
+                    <button type="submit" class="generate-btn" id="submitBtn">
+                        <span id="txtBtnGenerate">توليد المحتوى التسويقي</span>
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- القسم الأيسر: منطقة عرض النتائج وبلوكات النسخ -->
+            <div class="result-card">
+                <div class="card-title">
+                    <i class="fa-solid fa-square-poll-horizontal"></i>
+                    <span id="txtResultCardTitle">المحتوى المولد بواسطة الـ AI</span>
+                </div>
+
+                <!-- شاشة الانتظار الافتراضية قبل الضغط على التوليد -->
+                <div id="emptyState" class="empty-state">
+                    <i class="fa-solid fa-robot"></i>
+                    <p id="txtEmptyState">أدخل خيارات الحملة على اليمين ثم اضغط "توليد المحتوى" ليقوم الـ AI بصياغة أفكارك.</p>
+                </div>
+
+                <!-- الأقسام المولدة (تكون مخفية وتظهر عبر الجافاسكريبت بعد التوليد) -->
+                <div id="outputSection" class="output-section hidden">
+                    
+                    <!-- 1. بلوك نص البوست -->
+                    <div class="result-block">
+                        <h4><i class="fa-solid fa-file-lines"></i> <span id="lblOutPostTitle">نص منشور السوشيال ميديا (Post Body)</span></h4>
+                        <p id="outPost" class="result-text"></p>
+                        <button class="copy-btn" onclick="copyText('outPost')"><i class="fa-solid fa-copy"></i></button>
+                    </div>
+
+                    <!-- 2. بلوك الكابشن والهاشتاغات -->
+                    <div class="result-block">
+                        <h4><i class="fa-solid fa-hashtag"></i> <span id="lblOutHashtagsTitle">الكابشن والهاشتاغات المقترحة</span></h4>
+                        <p id="outHashtags" class="result-text"></p>
+                        <button class="copy-btn" onclick="copyText('outHashtags')"><i class="fa-solid fa-copy"></i></button>
+                    </div>
+
+                    <!-- 3. بلوك فكرة الريلز الإبداعية -->
+                    <div class="result-block">
+                        <h4><i class="fa-solid fa-video"></i> <span id="lblOutReelsTitle">فكرة مقطع ريلز مقترحة (Reels Idea)</span></h4>
+                        <p id="outReels" class="result-text"></p>
+                        <button class="copy-btn" onclick="copyText('outReels')"><i class="fa-solid fa-copy"></i></button>
+                    </div>
+
+                </div>
+            </div>
+<div class="global-return-bar" id="footerReturnBar" style="margin-top: 40px; display: flex !important; justify-content: space-between !important; align-items: center !important; width: 100% !important; box-sizing: border-box !important;">
+    <div id="returnBarText" style="text-align: right; flex: 1;">
+        <h4 style="font-weight: 700; font-size: 1rem; color: #0f172a; margin: 0 0 5px 0;">هل انتهيت من توليد حملتك الإعلانية؟</h4>
+        <p style="font-size: 0.85rem; color: #64748b; margin: 0;">عد للمحطة الرئيسية الموحدة لإدارة بقية خيارات مشروعك.</p>
+    </div>
+    <a href="main.html" class="global-return-btn" style="flex-shrink: 0; display: flex !important; align-items: center !important; gap: 8px !important; text-decoration: none !important;">
+        <span id="txtReturnBtnText">العودة إلى الصفحة الرئيسية</span>
+        <i class="fa-solid fa-house"></i>
+    </a>
+</div>
+        </div>
+    </main>
+
+    <script src="js/marketing.js"></script>
+</body>
+</html>

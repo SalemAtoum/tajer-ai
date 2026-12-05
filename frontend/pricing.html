@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlPage">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Tajer AI - خوارزمية التسعير الذكي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ستايل مخصص لزر اللغة بالهيدر ليتناسب مع بقية عناصر الـ navbar */
+        .pricing-page-scope .lang-btn-pricing {
+            background: transparent;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 6px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+            margin-left: 15px;
+        }
+        .pricing-page-scope .lang-btn-pricing:hover {
+            background-color: #d97706;
+            border-color: #d97706;
+            color: white;
+        }
+    </style>
+</head>
+<body class="pricing-page-scope">
+
+    <header class="global-navbar">
+        <div class="nav-brand">Tajer <span>AI</span></div>
+        <div style="display: flex; align-items: center;">
+            <button class="lang-btn-pricing" id="langToggleBtn">English</button>
+        </div>
+    </header>
+
+    <main class="pricing-container">
+        
+        <section class="global-hero-banner">
+            <h2 id="txtHeroTitle">خوارزمية التسعير الذكي <span>Pricing Algorithm</span></h2>
+            <p id="txtHeroDesc">ادرس مرونة الطلب وتكلفة إنتاج موادك في السوق الأردني، لتقوم خوارزميات الـ AI بحساب السعر المثالي لتعظيم أرباحك الصافية بأمان وبناء استراتيجية تسعير تنافسية.</p>
+        </section>
+
+        <div class="pricing-grid global-main-grid">
+            
+            <div class="global-ui-card">
+                <div class="global-card-title">
+                    <i class="fa-solid fa-tags"></i>
+                    <span id="txtInputCardTitle">بيانات المنتج الحالي</span>
+                </div>
+
+                <form id="pricingForm">
+                    <div class="inputs-layout">
+                        <div class="form-group">
+                            <label id="lblProdName">اسم المنتج</label>
+                            <input type="text" id="prodName" class="input-field" placeholder="مثال: سبانيش لاتيه بارد، وجبة شاورما دبل" required>
+                        </div>
+                        <div class="form-group">
+                            <label id="lblProdCost">تكلفة المنتج الإجمالية (د.أ)</label>
+                            <input type="number" step="0.01" id="prodCost" class="input-field" placeholder="0.00" required>
+                        </div>
+                        <div class="form-group">
+                            <label id="lblCurrentPrice">السعر الحالي للبيع (د.أ)</label>
+                            <input type="number" step="0.01" id="prodCurrentPrice" class="input-field" placeholder="0.00" required>
+                        </div>
+                        <div class="form-group">
+                            <label id="lblDemandLevel">حجم ومعدل الطلب الحالي بالسوق</label>
+                            <select id="demandLevel" class="select-field" required>
+                                <option value="منخفض" id="optDemandLow">منخفض (الحركة هادئة على المنتج)</option>
+                                <option value="متوسط" id="optDemandMed" selected>متوسط (طلب اعتيادي مستقر)</option>
+                                <option value="عالي" id="optDemandHigh">عالي (إقبال كبير جداً وطلب متزايد)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="calculate-btn" id="calcBtn">
+                        <span id="txtBtnCalc">احسب السعر المثالي</span>
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </button>
+                </form>
+            </div>
+
+            <div class="global-ui-card">
+                <div class="global-card-title">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span id="txtResultCardTitle">توصية التسعير الذكية</span>
+                </div>
+
+                <div id="pricingEmptyState" class="global-matrix-box global-matrix-info" style="text-align: center; padding: 40px 20px;">
+                    <i class="fa-solid fa-chart-line" style="font-size: 2.5rem; color: #cbd5e1; margin-bottom: 15px; display: block;"></i>
+                    <p id="txtEmptyState">أدخل بيانات مبيعات وتكلفة منتجك، وسيقوم الـ AI بحساب السعر الأنسب لزيادة أرباحك.</p>
+                </div>
+
+                <div id="pricingOutputSection" class="hidden">
+                    <div class="global-matrix-box global-matrix-warning" style="text-align: center; padding: 20px;">
+                        <span id="lblSuggestedPriceTitle" style="font-size: 0.85rem; color: #64748b; font-weight: 600; display: block; margin-bottom: 5px;">السعر المثالي المقترح بواسطة الـ AI</span>
+                        <div id="suggestedPrice" style="font-size: 2rem; font-weight: 700; color: #d97706;">0.00 د.أ</div>
+                    </div>
+                    <div class="ai-hint" style="border-right-color: #0f172a;">
+                        <h4 style="font-weight: 700; margin-bottom: 8px; color: #0f172a; font-size: 0.95rem;">
+                            <i class="fa-solid fa-lightbulb" style="color: #d97706; margin-left: 6px; margin-right: 6px;"></i><span id="lblAnalysisTitle">تحليل واستراتيجية التسعير</span>
+                        </h4>
+                        <p id="priceExplanation" style="font-size: 0.85rem; color: #475569; line-height: 1.6;"></p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="global-return-bar">
+            <div>
+                <h4 style="font-weight: 700; font-size: 1rem; color: #0f172a;" id="txtNextBarTitle">هل انتهيت من ضبط أسعار موادك؟</h4>
+                <p style="font-size: 0.85rem; color: #64748b;" id="txtNextBarDesc">يمكنك العودة للمحطة الرئيسية الموحدة لاستكشاف باقي أدوات المساعد الذكي.</p>
+            </div>
+            <a href="main.html" class="global-return-btn">
+                <span id="txtNextBtn">العودة إلى الصفحة الرئيسية</span>
+                <i class="fa-solid fa-house" id="iconNextBtn"></i>
+            </a>
+        </div>
+
+    </main>
+
+    <script src="js/pricing.js"></script>
+</body>
+</html>

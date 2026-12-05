@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlPage">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Tajer AI - بوابة التحكم</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* إضافة ستايل بسيط معزول لزر اللغة العلوي لضمان عدم تداخله مع الـ split-container */
+        .lang-header-wrapper {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+        .login-page-scope .lang-btn-login {
+            background-color: #0f172a;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: 'Cairo', sans-serif;
+            transition: all 0.2s;
+        }
+        .login-page-scope .lang-btn-login:hover {
+            background-color: #d97706;
+            border-color: #d97706;
+        }
+        /* تعديل محاذاة اللغات الأجنبية تلقائياً عند تغيير الاتجاه */
+        #htmlPage[dir="ltr"] .lang-header-wrapper {
+            right: auto;
+            left: 20px;
+        }
+        #htmlPage[dir="ltr"] .login-page-scope .logo-area,
+        #htmlPage[dir="ltr"] .login-page-scope .main-title,
+        #htmlPage[dir="ltr"] .login-page-scope .subtitle,
+        #htmlPage[dir="ltr"] .login-page-scope .form-group,
+        #htmlPage[dir="ltr"] .login-page-scope .input-wrapper input,
+        #htmlPage[dir="ltr"] .login-page-scope .info-side,
+        #htmlPage[dir="ltr"] .login-page-scope .floating-badge,
+        #htmlPage[dir="ltr"] .login-page-scope .badge-header,
+        #htmlPage[dir="ltr"] .login-page-scope .badge-tags,
+        #htmlPage[dir="ltr"] .login-page-scope .info-heading,
+        #htmlPage[dir="ltr"] .login-page-scope .info-desc {
+            text-align: left;
+            justify-content: flex-start;
+        }
+        #htmlPage[dir="ltr"] .login-page-scope .btn-submit-gold {
+            align-self: flex-start;
+        }
+    </style>
+</head>
+<body class="login-page-scope">
+
+    <div class="lang-header-wrapper">
+        <button id="langToggleBtn" class="lang-btn-login">English</button>
+    </div>
+
+    <div class="split-container">
+        
+        <div class="auth-side">
+            <div class="logo-area">
+                <i class="fa-solid fa-shop text-[#d97706]"></i>
+                <span>AI</span>Tajer 
+            </div>
+
+            <div id="loginSection">
+                <h2 class="main-title" id="loginTitle">تسجيل الدخول</h2>
+                <p class="subtitle"><span id="loginSubText">ليس لديك حساب؟</span> <span id="goToSignUp">أنشئ حساباً الآن</span></p>
+                
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label id="lblEmailLogin">البريد الإلكتروني</label>
+                        <div class="input-wrapper">
+                            <input type="email" id="inputEmailLogin" placeholder="example@gmail.com" required>
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label id="lblPassLogin">كلمة المرور</label>
+                        <div class="input-wrapper">
+                            <input type="password" id="inputPassLogin" placeholder="أدخل كلمة المرور" required>
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-submit-gold" id="loginBtn">
+                        <span id="btnTextLogin">تسجيل الدخول</span>
+                        <i class="fa-solid fa-arrow-left" id="btnIconLogin"></i>
+                    </button>
+                </form>
+            </div>
+
+            <div id="signUpSection" class="hidden">
+                <h2 class="main-title" id="signUpTitle">إنشاء حساب</h2>
+                <p class="subtitle"><span id="signUpSubText">لديك حساب بالفعل؟</span> <span id="goToLogin">سجل دخولك هنا</span></p>
+                
+                <form id="signUpForm">
+                    <div class="form-group">
+                        <label id="lblUsername">الاسم الكامل</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="inputUsername" placeholder="أدخل اسمك الثلاثي" required>
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label id="lblEmailSignUp">البريد الإلكتروني</label>
+                        <div class="input-wrapper">
+                            <input type="email" id="inputEmailSignUp" placeholder="example@gmail.com" required>
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label id="lblPassSignUp">كلمة المرور</label>
+                        <div class="input-wrapper">
+                            <input type="password" id="inputPassSignUp" placeholder="أدخل كلمة المرور" required>
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-submit-gold" id="signUpBtn">
+                        <span id="btnTextSignUp">تأكيد وإنشاء الحساب</span>
+                        <i class="fa-solid fa-user-plus"></i>
+                    </button>
+                </form>
+            </div>
+
+        </div>
+
+        <div class="info-side">
+            <div class="floating-badge">
+                <div class="badge-header">
+                    <i class="fa-solid fa-brain"></i>
+                    <span id="badgeHeaderTitle">Llama 3.3 مدعوم بذكاء</span>
+                </div>
+                <div class="badge-tags">
+                    <span class="tag" id="tagPricing">التسعير الذكي</span>
+                    <span class="tag active" id="tagSales">تحليلات المبيعات</span>
+                </div>
+            </div>
+
+            <h2 class="info-heading" id="infoHeading">أدِر تجارتك بذكاء وبدون خبرة تقنية مسبقة.</h2>
+            <p class="info-desc" id="infoDesc">منصة Tajer AI تجمع لك التحليلات المتكاملة والتسويق الرقمي لتنمو بمشروعك وتنافس في السوق الأردني بقوة.</p>
+        </div>
+
+    </div>
+
+    <script src="js/login.js"></script>
+</body>
+</html>

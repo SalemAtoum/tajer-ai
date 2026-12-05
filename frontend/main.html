@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlPage">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Tajer AI - المحطة الرئيسية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ستايل مخصص لزر اللغة بالهيدر ليتناسب مع بقية عناصر الـ navbar */
+        .main-page-scope .lang-btn-main {
+            background: transparent;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 6px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+            margin-left: 15px;
+        }
+        .main-page-scope .lang-btn-main:hover {
+            background-color: #d97706;
+            border-color: #d97706;
+        }
+        /* تعديل التوجيه البرمجي للشاشات الأجنبية LTR لتظل الأيقونات والخطوط متناسقة */
+#htmlPage[dir="ltr"] .main-page-scope .hero-banner h2,
+#htmlPage[dir="ltr"] .main-page-scope .hero-banner p,
+#htmlPage[dir="ltr"] .main-page-scope .feature-desc,
+#htmlPage[dir="ltr"] .main-page-scope .benefit-item {
+    text-align: left;
+    justify-content: flex-start;
+}
+
+/* حل مشكلة عنوان الفوائد وإجباره على الذهاب للشمال كلياً وبشكل حتمي */
+/* الحل الجذري والنهائي لنقل العنوان والأيقونة إلى الشمال بالملي */
+/* نقل الأيقونة لتصبح قبل الكلام وعلى الشمال بالملي (image_ea06e6.png) */
+#htmlPage[dir="ltr"] .main-page-scope .benefits-title {
+    display: flex !important;
+    text-align: left !important;
+    margin-right: auto !important;
+    margin-left: 0 !important;
+    width: fit-content !important;
+    gap: 10px !important; /* مسافة أنيقة بين الأيقونة والكلام */
+}
+
+/* إجبار الأيقونة الدائرية على الظهور أولاً (على اليسار) */
+#htmlPage[dir="ltr"] .main-page-scope .benefits-title i {
+    order: 1 !important;
+}
+
+/* إجبار النص على الظهور ثانياً */
+#htmlPage[dir="ltr"] .main-page-scope .benefits-title span {
+    order: 2 !important;
+}
+
+#htmlPage[dir="ltr"] .main-page-scope .feature-header {
+    flex-direction: row;
+}
+
+#htmlPage[dir="ltr"] .main-page-scope .feature-action-btn {
+    margin-right: 0;
+    margin-left: auto;
+    flex-direction: row-reverse;
+}
+    </style>
+</head>
+<body class="main-page-scope">
+
+    <!-- الهيدر العلوي الموحد -->
+    <header class="navbar">
+        <div class="nav-brand">Tajer <span>AI</span></div>
+        <div class="nav-user" style="display: flex; align-items: center;">
+            <!-- زر تبديل اللغة داخل الهيدر -->
+            <button id="langToggleBtn" class="lang-btn-main">English</button>
+            <span id="navUserText">لوحة التحكم الموحدة</span>
+            <i class="fa-solid fa-layer-group" style="color: #d97706; margin-right: 8px; margin-left: 8px;"></i>
+        </div>
+    </header>
+
+    <main class="main-layout">
+        
+        <!-- بنر الترحيب العلوي -->
+        <section class="hero-banner">
+            <h2 id="heroTitle">مرحباً بك في منصة Tajer <span>AI</span></h2>
+            <p id="heroDesc">بوابتك الرقمية الشاملة لإدارة وتنمية منشأتك الصغيرة والمتوسطة in Jordan باستخدام خوارزميات الذكاء الاصطناعي المتطورة. اختر الميزة التي تريد تشغيلها لبدء العمل.</p>
+        </section>
+
+        <!-- شبكة كاردز الخدمات السبعة الشاملة -->
+        <div class="features-grid">
+            
+            <!-- 1. كارد إعداد الحساب -->
+            <div class="feature-card" onclick="window.location.href='onboarding.html';">
+                <div class="feature-header">
+                    <div class="feature-icon-wrapper">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <h3 id="cardTitle1">إعداد وتهيئة الحساب</h3>
+                </div>
+                <p class="feature-desc" id="cardDesc1">قم بتخصيص إعدادات متجرك، وتحديد نوع النشاط التجاري لتوجيه خوارزميات الذكاء الاصطناعي بما يخدم قطاعك بدقة.</p>
+                <button class="feature-action-btn">
+                    <span id="cardBtn1">ابدأ التهيئة الآن</span>
+                    <i class="fa-solid fa-arrow-left" id="cardIcon1"></i>
+                </button>
+            </div>
+
+            <!-- 2. كارد لوحة التحليلات -->
+            <div class="feature-card" onclick="window.location.href='dashboard.html';">
+                <div class="feature-header">
+                    <div class="feature-icon-wrapper">
+                        <i class="fa-solid fa-chart-bar"></i>
+                    </div>
+                    <h3 id="cardTitle2">لوحة تحليلات المبيعات</h3>
+                </div>
+                <p class="feature-desc" id="cardDesc2">استعرض الرسوم البيانية التفاعلية لحجم مبيعاتك اليومية والشهرية، وتعرّف على أوقات الذروة وانطباعات العملاء الحية.</p>
+                <button class="feature-action-btn">
+                    <span id="cardBtn2">عرض لوحة البيانات</span>
+                    <i class="fa-solid fa-arrow-left" id="cardIcon2"></i>
+                </button>
+            </div>
+
+            <!-- 3. كارد صانع المحتوى التسويقي -->
+            <div class="feature-card" onclick="window.location.href='marketing.html';">
+                <div class="feature-header">
+                    <div class="feature-icon-wrapper">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3 id="cardTitle3">صانع المحتوى التسويقي</h3>
+                </div>
+                <p class="feature-desc" id="cardDesc3">قم بتوليد منشورات السوشيال ميديا الإبداعية، الكابشنز، الهاشتاغات، وأفكار الريلز المخصصة لمتجرك بضغطة زر واحدة.</p>
+                <button class="feature-action-btn">
+                    <span id="cardBtn3">تشغيل المساعد الذكي</span>
+                    <i class="fa-solid fa-arrow-left" id="cardIcon3"></i>
+                </button>
+            </div>
+
+            <!-- 4. كارد استراتيجية التسعير -->
+            <div class="feature-card" onclick="window.location.href='pricing.html';">
+                <div class="feature-header">
+                    <div class="feature-icon-wrapper">
+                        <i class="fa-solid fa-tags"></i>
+                    </div>
+                    <h3 id="cardTitle4">استراتيجية التسعير الذكي</h3>
+                </div>
+                <p class="feature-desc" id="cardDesc4">ادرس مرونة الطلب وتكلفة إنتاج موادك، لتقوم خوارزميات الـ AI بحساب السعر المثالي لتعظيم أرباحك الصافية بأمان.</p>
+                <button class="feature-action-btn">
+                    <span id="cardBtn4">تشغيل حاسبة الأسعار</span>
+                    <i class="fa-solid fa-arrow-left" id="cardIcon4"></i>
+                </button>
+            </div>
+
+            <!-- 5. كارد تحليل المنافسين الجغرافي -->
+            <div class="feature-card" onclick="window.location.href='competitor.html';">
+                <div class="feature-header">
+                    <div class="feature-icon-wrapper">
+                        <i class="fa-solid fa-eye"></i>
+                    </div>
+                    <h3 id="cardTitle5">تحليل المنافسين الجغرافي</h3>
+                </div>
+                <p class="feature-desc" id="cardDesc5">اكتشف نقاط القوة والضعف للمحلات المنافسة المحيطة بموقعك الجغرافي، واستغل ثغرات السوق لصالح منشأتك.</p>
+                <button class="feature-action-btn">
+                    <span id="cardBtn5">تشغيل رادار السوق</span>
+                    <i class="fa-solid fa-arrow-left" id="cardIcon5"></i>
+                </button>
+            </div>
+
+            <!-- 6. كارد مساعد الرد الآلي -->
+            <div class="feature-card" onclick="window.location.href='bot.html';">
+                <div class="feature-header">
+                    <div class="feature-icon-wrapper">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <h3 id="cardTitle6">مساعد الرد الآلي الذكي</h3>
+                </div>
+                <p class="feature-desc" id="cardDesc6">قم ببرمجة الأسئلة الشائعة لزبائنك وتفعيل الرد التلقائي الفوري لصفحات محلك على منصات السوشيال ميديا لتوفر وقتك.</p>
+                <button class="feature-action-btn">
+                    <span id="cardBtn6">إعداد الردود الآلية</span>
+                    <i class="fa-solid fa-arrow-left" id="cardIcon6"></i>
+                </button>
+            </div>
+
+            <!-- 7. كارد التوصيات والقرارات الذكية -->
+            <div class="feature-card" onclick="window.location.href='recommendations.html';">
+                <div class="feature-header">
+                    <div class="feature-icon-wrapper">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <h3 id="cardTitle7">التوصيات والقرارات الذكية</h3>
+                </div>
+                <p class="feature-desc" id="cardDesc7">استعرض البطاقات الاستشارية التلقائية التي يولدها النظام لتحسين أسعارك، حملاتك، وتفادي فترات الركود بنجاح.</p>
+                <button class="feature-action-btn">
+                    <span id="cardBtn7">استكشاف التوصيات الحية</span>
+                    <i class="fa-solid fa-arrow-left" id="cardIcon7"></i>
+                </button>
+            </div>
+
+            <!-- 8. كارد فاحص سلامة وجودة المشروع التجاري (AI Business Health Check) -->
+<div class="feature-card" onclick="window.location.href='health-check.html';">
+    <div class="feature-header">
+        <div class="feature-icon-wrapper">
+            <i class="fa-solid fa-heart-pulse"></i>
+        </div>
+        <h3 id="cardTitle8">فاحص سلامة وجودة المشروع</h3>
+    </div>
+    <p class="feature-desc" id="cardDesc8">أجب عن أسئلة سريعة ليقوم الـ AI بتقييم أداء منشأتك وإصدار سكور صحة شامل من 100% مع نصائح إسعافية فورية.</p>
+    <button class="feature-action-btn">
+        <span id="cardBtn8">تشغيل الفاحص الذكي</span>
+        <i class="fa-solid fa-arrow-left" id="cardIcon8"></i>
+    </button>
+</div>
+
+        </div>
+
+        <!-- سيكشن الفوائد والقيمة المضافة السفلي -->
+        <section class="benefits-section">
+            <div class="benefits-title">
+                <i class="fa-solid fa-circle-check"></i>
+                <span id="benefitsMainTitle">القيمة المضافة والفوائد الرقمية لمنصة تاجر AI</span>
+            </div>
+            <div class="benefits-list">
+                <div class="benefit-item">
+                    <h4><i class="fa-solid fa-bolt text-[#d97706]" style="margin-left: 6px; margin-right: 6px;"></i> <span id="bTitle1">اتخاذ قرارات مبنية على البيانات</span></h4>
+                    <p id="bDesc1">نساعدك على فهم طبيعة أداء محلك بالرسوم البيانية لتعرف متى تزيد كميات الإنتاج ومتى تطلق العروض.</p>
+                </div>
+                <div class="benefit-item">
+                    <h4><i class="fa-solid fa-bullseye text-[#d97706]" style="margin-left: 6px; margin-right: 6px;"></i> <span id="bTitle2">توفير تكاليف التسويق الرقمي</span></h4>
+                    <p id="bDesc2">بدلاً من استئجار شركات تسويق مكلفة، يقوم الـ AI بتوليد أفكار بوستات وحملات مخصصة لجمهورك الأردني في ثوانٍ.</p>
+                </div>
+                <div class="benefit-item">
+                    <h4><i class="fa-solid fa-users-gear text-[#d97706]" style="margin-left: 6px; margin-right: 6px;"></i> <span id="bTitle3">فهم عميق للزبائن (Insights)</span></h4>
+                    <p id="bDesc3">نقوم بتحليل الآراء واستخراج نقاط القوة وفرص التحسين لضمان استمرار رضا العملاء وتكرار زياراتهم.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ربط جافاسكريبت الترجمة الموحد -->
+    <script src="js/main.js"></script>
+</body>
+</html>
